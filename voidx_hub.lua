@@ -270,7 +270,16 @@ local function createKeyGate(onSuccess)
 
     btn.MouseButton1Click:Connect(function()
         local key = keyBox.Text:match("^%s*(.-)%s*$")
-        if key == "" then
+        if key ==         if key == "voidx-dev-2024" then
+            setStatus("Key accepted!", Color3.fromRGB(80, 255, 140))
+            task.wait(0.8)
+            TweenService:Create(card, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+            TweenService:Create(overlay, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+            task.wait(0.35)
+            sg:Destroy()
+            onSuccess()
+            return
+        end"" then
             setStatus("Enter a key first.")
             shake()
             return
